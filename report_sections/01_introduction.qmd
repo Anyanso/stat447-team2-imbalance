@@ -1,4 +1,4 @@
-<!-- Shared section -->
+{{< pagebreak >}}
 
 # Introduction {#sec-intro}
 
@@ -22,8 +22,8 @@ to give each rare-class row a larger weight in the fit. The third is to keep
 the model as it is and lower the cutoff above which a case is called
 positive.
 
-All three make the model flag more positives, so sensitivity goes up. That is
-not the same thing as a better model. A model predicts well when it ranks
+Each remedy can make the model flag more positives, so sensitivity often
+rises. That is not necessarily the same thing as better prediction. A model predicts well when it ranks
 positives above negatives and when its probabilities can be trusted.
 Sensitivity at a single cutoff mixes the quality of the model with the choice
 of cutoff, so a remedy can raise it without the model having learned anything
@@ -38,8 +38,8 @@ question is therefore:
 > do they only improve the metric?**
 
 We study it in two ways. The first is a simulation study in which we write
-down the true model ourselves, so we know the best performance any method
-could reach and can tell a real improvement from a shifted cutoff. The second
+down the true model ourselves, so we can compare each fitted model with the ranking produced by the true
+probabilities, rather than mistaking a shifted cutoff for better prediction. The second
 is the Kaggle credit card fraud data [@dalpozzolo2015], where the truth is
 unknown but the problem is a real one. We use two classifiers from opposite
 ends of the flexibility scale covered in the course: lasso logistic

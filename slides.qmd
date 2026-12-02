@@ -1,5 +1,11 @@
 ---
 title: "Class Imbalance: Can Prediction Be Improved?"
+<<<<<<< HEAD
+subtitle: "STAT 447/847, Team 2"
+format:
+  revealjs:
+    slide-number: true
+=======
 subtitle: "STAT 447/847 Course Project · Team 2 · November 2026"
 author: "John Anyanso · Nidhi Prajapati · Ambali Wadud"
 format:
@@ -11,12 +17,42 @@ format:
     margin: 0.06
     css: slides.css
     footer: "STAT 447/847 · Team 2 · Class imbalance"
+>>>>>>> origin/main
 execute:
   echo: false
   warning: false
   message: false
 ---
 
+<<<<<<< HEAD
+```{r}
+source("R/00_setup.R")
+```
+
+## The problem
+
+99.8% accuracy by predicting "not fraud" for everyone.
+
+## Our question
+
+Do the standard approaches improve **prediction**, or only the **metric**?
+
+## Simulation design
+
+## Approach A: resampling
+
+## Approach B: class weights
+
+## Approach C: threshold
+
+## Results: simulation
+
+## Results: real data
+
+## STAT 847: EasyEnsemble
+
+## Conclusions
+=======
 ## The problem: 99.8% accurate and useless {.center}
 
 ::: {.big-number}
@@ -289,3 +325,4 @@ Code, data and results: [github.com/Anyanso/stat447-team2-imbalance](https://git
 
 Seed 447 · R · Quarto · 1,600 simulated data sets · 10 real splits
 :::
+>>>>>>> origin/main

@@ -1,4 +1,4 @@
-<!-- Appendix: full tables; code listings are generated from R/ -->
+{{< pagebreak >}}
 
 # Full results tables {#sec-app-tables}
 
@@ -33,6 +33,8 @@ kable(ens, booktabs = TRUE, row.names = FALSE, longtable = TRUE)
 ```
 
 \endgroup
+
+{{< pagebreak >}}
 
 # Code {#sec-app-code}
 

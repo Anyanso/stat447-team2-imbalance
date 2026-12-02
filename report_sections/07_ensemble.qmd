@@ -1,5 +1,4 @@
-<!-- Owner: Ambali Wadud (STAT 847). First draft written from our results;
-     Wadud to review, rewrite in his own words and extend. -->
+{{< pagebreak >}}
 
 # STAT 847 extension: EasyEnsemble {#sec-ensemble}
 
@@ -7,11 +6,13 @@
 
 Under-sampling was the only remedy that clearly improved the forest's ROC-AUC
 in the simulation, but it throws away most of the data: at 1% prevalence it
-keeps about 2% of the training rows. EasyEnsemble [@liu2009] keeps the
-benefit and recovers the waste. It draws $B$ different under-sampled training
+keeps about 2% of the training rows. EasyEnsemble [@liu2009] tries to retain the benefit while using more of
+the available majority-class information. It draws $B$ different under-sampled training
 sets, each with all the positives and a *different* random set of negatives,
 fits a model to each, and averages their predicted probabilities. Each member
-trains on balanced data, and together the members see most of the negatives.
+trains on balanced data. Across ten members the ensemble encounters more
+negatives than a single under-sampled model, although at 1% prevalence it
+still sees only a fraction of all available negatives.
 This is the "combine weak learners into a stronger one" idea from the
 ensemble-learning part of the course (learning objective 6 for STAT 847):
 each under-sampled model is noisy, and averaging reduces that noise, as
@@ -30,9 +31,10 @@ seeds), so we can compare it replicate by replicate.
 **What to compare with.** A new method should beat the best existing one, not
 the baseline. In every setting we compared the ensemble with the *best*
 single approach for that classifier and measure, chosen as the one with the
-highest mean in that setting. Choosing the best after seeing the results
-favours the single approach, so this comparison is conservative for the
-ensemble. As before, we count a difference only if it exceeds 2 MCSE and
+highest mean in that setting. Because the best single approach is identified from these same results,
+this is a descriptive benchmark rather than an unbiased estimate of a
+prospectively selected winner. It also makes the comparison more demanding
+for the ensemble than a comparison with the baseline alone. As before, we count a difference only if it exceeds 2 MCSE and
 0.005.
 
 ## Results
@@ -108,6 +110,6 @@ EasyEnsemble helps the learner that needs it: an unstable, flexible model
 facing very few positives. There, averaging several under-sampled models
 improves the ranking beyond any single remedy. It does not help a stable and
 correctly specified model, and it inherits under-sampling's weakness on
-PR-AUC and calibration. In line with the rest of the report, it changes the
-forest's ranking for the better but, for the lasso, it is one more way to move
-the operating point.
+PR-AUC and calibration. In the simulation it improves the forest's ROC ranking, but it does not
+offer a general improvement in precision-recall performance. For the lasso,
+it mainly shifts the operating point.

@@ -1,4 +1,4 @@
-<!-- Discussion and conclusion (all three to read and agree) -->
+{{< pagebreak >}}
 
 # Discussion and conclusion {#sec-conclusion}
 
@@ -12,9 +12,9 @@ ranking. Over-sampling, under-sampling, SMOTE and class weights all raised
 sensitivity, often from below 0.1 to about 0.7 in the simulation and from 0.61
 to about 0.90 on the credit card data. None of them improved ROC-AUC or
 PR-AUC once there were a reasonable number of positives, and on the real data
-they lowered PR-AUC by between 0.05 and 0.19. When the logistic model is
-correct this is exactly what theory predicts, because rebalancing only shifts
-the intercept and cannot change the order of the predictions. Our exploratory
+they lowered PR-AUC by between 0.05 and 0.19. For a correctly specified logistic model, theory predicts an intercept
+shift without a ranking change in the population. Penalization and scarce
+positives explain why the finite-sample picture is not quite exact. Our exploratory
 look at the simulated data (@fig-simprob) explains why the remedies seem to
 work at all: under strong imbalance even the true probabilities almost never
 exceed 0.5, so the problem was the cutoff all along.
@@ -22,9 +22,9 @@ exceed 0.5, so the problem was the cutoff all along.
 What the remedies do change is the probabilities. At 1% prevalence,
 resampling and weights made the lasso's average predicted probability about
 20 times too large. Moving the threshold reached the same sensitivity with the
-original model, without refitting, and kept the probabilities honest. It also
-makes the cost assumption explicit, since the chosen cutoff states how much
-worse a missed positive is than a false alarm. This agrees with recent
+original model, without refitting, and kept the probabilities honest. It also separates the decision rule from the estimated probabilities.
+Our Youden cutoff targets balanced accuracy; an actual deployment would need
+to choose its cutoff using the relative costs of missed fraud and false alarms. This agrees with recent
 simulation studies of risk prediction models
 [@vandengoorbergh2022; @carriero2025], and for logistic models we think the
 threshold should be the default remedy.
@@ -79,8 +79,11 @@ second implementation tried, would both be worth adding. The 10 real-data
 splits share most of their data, so their standard errors are optimistic, and
 the data cover only two days; a time-ordered split, as in the second
 implementation, is closer to how a fraud model is actually used. Finally, we
-measured calibration on only 5 replicates per setting, which is enough to show
-how large the distortion is but not its full spread.
+measured calibration on only five replicates per setting, which illustrates
+the size of the distortion but does not fully describe its sampling variability.
+In addition, selecting the best single ensemble comparator from the same
+test results is descriptive rather than a fully prospective model-selection
+evaluation.
 
 ## Reproducibility
 

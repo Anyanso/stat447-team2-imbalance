@@ -1,4 +1,4 @@
-<!-- Simulation results -->
+{{< pagebreak >}}
 
 # Simulation results {#sec-sim}
 
@@ -149,7 +149,7 @@ and SMOTE a smaller one; over-sampling and class weights change the forest's
 probabilities little, which matches their small effect on sensitivity in
 @fig-sens.
 
-The threshold approach reaches the same sensitivity without this cost.
+The threshold approach reaches the same sensitivity without changing the fitted probabilities.
 @tbl-example compares the baseline, over-sampling and the threshold for the
 lasso at 5% prevalence and $n = 20{,}000$.
 
@@ -176,14 +176,15 @@ kable(te, booktabs = TRUE, row.names = FALSE, align = "lrrrrrr")
 Over-sampling and the threshold reach nearly the same sensitivity and
 specificity, with identical ranking. The difference is *how*. Over-sampling
 refits the model on altered data and inflates every probability, so the cutoff
-of 0.5 now sits where the true probability is about 0.05. The threshold keeps
-the honest model and moves the cutoff to about 0.05 directly. The two routes
-lead to the same decisions, but only the threshold leaves probabilities
-that can still be read as probabilities, which matters whenever the number
-itself is used: to set a price, to rank cases by urgency, or to explain a
-decision. The threshold also needs no refitting and states the cost
-trade-off openly: a cutoff of 0.05 says a missed positive is treated as
-$(1 - 0.05)/0.05 = 19$ times as costly as a false alarm. This agrees with
+of 0.5 now sits where the true probability is about 0.05. Threshold moving leaves the original fit unchanged and puts the cutoff
+at about 0.05 instead. The two routes
+lead to the same decisions, but only threshold moving leaves the baseline probabilities unchanged.
+That matters whenever a probability itself is used to rank cases by urgency,
+assign a cost, or explain a decision. Threshold moving also needs no refitting. If 0.05 were chosen as a
+*cost-optimal* cutoff for calibrated probabilities, it would correspond
+to a missed positive costing $(1 - 0.05)/0.05 = 19$ times as much as a false
+alarm. Our cutoff, however, was selected by Youden's index, not from
+measured business costs. This agrees with
 @vandengoorbergh2022, who reached the same conclusion for logistic risk
 models in medicine.
 

@@ -1,4 +1,4 @@
-<!-- Methods section -->
+{{< pagebreak >}}
 
 # Methods {#sec-methods}
 
@@ -86,9 +86,10 @@ resampling and weighting. If positives are kept with probability $r_1$ and
 negatives with probability $r_0$, the log-odds in the resampled data equal
 the true log-odds plus $\log(r_1/r_0)$; only the intercept changes
 [@prentice1979]. Weighting the likelihood has the same effect in
-expectation. So when the logistic model is correct, a model fitted to
-rebalanced data should differ from the baseline only by a constant added to
-every log-odds. Adding a constant does not change the order of the
+expectation. Thus, for a correctly specified *unpenalized* logistic model in the
+population, rebalancing changes the intercept but not the slopes. In finite
+samples, and especially with the lasso penalty, estimated slopes can still
+move. Adding a constant does not change the order of the
 predictions, so ranking measures such as ROC-AUC and PR-AUC should not change
 at all; only the probabilities, and the number of cases above 0.5, should
 move. The simulation tests this prediction and also asks what happens when
@@ -99,15 +100,14 @@ expectation and found that these corrections mainly damage calibration
 
 Threshold moving leaves both the data and the model alone. It fits the
 baseline model and classifies a case as positive when its predicted
-probability exceeds a cutoff $t$ chosen from the training data. A cutoff has
-a direct meaning in terms of costs: flagging every case with $\hat p > t$ is
-the best decision when a missed positive costs $(1 - t)/t$ times as much as a
-false alarm [@elkan2001]. The usual cutoff of 0.5 therefore assumes that the
+probability exceeds a cutoff $t$ chosen from the training data. For well-calibrated probabilities, a cutoff can also be interpreted in terms
+of costs: flagging a case when $\hat p > t$ minimizes expected misclassification
+cost when a missed positive costs $(1 - t)/t$ times as much as a false
+alarm [@elkan2001]. The usual cutoff of 0.5 therefore assumes that the
 two mistakes cost the same. We chose $t$ to maximize Youden's index,
 sensitivity plus specificity minus one [@youden1950], which is the same as
-maximizing balanced accuracy. To avoid choosing the cutoff on predictions the
-model has already fitted, we used predictions for training rows that the
-model did not use: the out-of-fold predictions saved by `cv.glmnet()` at the
+maximizing balanced accuracy. To avoid setting the cutoff from fitted values on the same rows, we used
+out-of-sample predictions within the training set: the out-of-fold predictions saved by `cv.glmnet()` at the
 chosen $\lambda$ for the lasso, and the out-of-bag votes for the forest. The
 threshold approach therefore needs no extra model fits and never sees the
 test set. Because it uses the baseline model, its ROC-AUC and PR-AUC equal
@@ -138,6 +138,14 @@ depend on the cutoff, and so on each remedy's choice of operating point.
 @chicco2020 discuss how single-number summaries such as $F_1$ and accuracy can
 mislead under imbalance, which is why we look at several measures together.
 
+We report sensitivity and specificity separately because a rise in fraud
+detection is not much use if it comes with an unmanageable number of false
+alarms. There are 284,315 legitimate transactions in the original ULB data.
+Even a specificity of 99% would leave roughly 2,843 of them incorrectly
+flagged. Balanced accuracy gives each class equal weight, which is useful
+when the class sizes differ so much, but the individual rates and precision
+are still needed to see the practical trade-off [@brodersen2010metric].
+
 ROC-AUC and PR-AUC do not depend on a cutoff. They summarize how well the
 predicted probabilities *rank* positives above negatives over every possible
 cutoff. ROC-AUC is the area under the curve of sensitivity against
@@ -146,11 +154,24 @@ positive gets a higher score than a randomly chosen negative, so 0.5 is a
 coin flip and 1 is perfect [@islr2, Section 4.4.2]. PR-AUC is the area under
 the curve of precision against sensitivity. It concentrates on the rare class
 and is more informative than ROC-AUC under imbalance [@saito2015]: a random
-ranking gets a PR-AUC equal to the prevalence, so 0.01 at 1% prevalence,
+ranking has expected PR-AUC close to the prevalence, so about 0.01 at 1% prevalence,
 while it always gets an ROC-AUC of 0.5. We computed both with the `ROCR`
 package [@sing2005]. These two measures are how we define improving
 prediction. A remedy improves prediction if it raises ROC-AUC or PR-AUC; if it
 only raises sensitivity, it has moved the operating point.
+
+We use both areas rather than choosing one. ROC-AUC tells us whether a
+method ranks positive cases above negative ones without fixing a decision
+cutoff. PR-AUC asks a complementary question: across levels of recall, how
+many of the cases flagged as positive are actually positive? This matters
+especially at very low prevalence, where even a small false-positive rate
+can produce many more false alarms than genuine detections [@fawcett2006metric;
+@saito2015]. The two curves describe the same underlying predictions but
+summarize them differently; improving the area under the ROC curve does not
+necessarily improve the area under the precision--recall curve
+[@davis2006metric]. For our research question, the two AUC measures tell us
+whether the remedies changed the ranking, while sensitivity, specificity
+and precision show the consequences of choosing an operating threshold.
 
 Calibration is the third aspect of prediction. A model is calibrated if,
 among cases given a probability of about 5%, about 5% are positive. We
@@ -165,8 +186,9 @@ set (@tbl-sanity), and we report each method's gap to it, in the same way the
 course deck compares test error with the irreducible error. For the
 cutoff-based measures we cut the true probabilities at the prevalence, which
 maximizes sensitivity plus specificity. The usual Bayes classifier cuts at
-0.5 and minimizes the overall error rate [@islr2, Section 2.2.3], which under
-imbalance is exactly the wrong goal.
+0.5 and minimizes the overall error rate [@islr2, Section 2.2.3]. That may
+be the wrong objective when missing a fraud is substantially more costly than
+investigating a false alarm.
 
 ## Comparing methods and Monte Carlo error {#sec-mcse}
 

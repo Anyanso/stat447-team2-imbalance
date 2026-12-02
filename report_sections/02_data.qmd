@@ -1,4 +1,4 @@
-<!-- Data section: simulated data, credit card data, and a first look at each -->
+{{< pagebreak >}}
 
 # Data {#sec-data}
 
@@ -52,8 +52,8 @@ kable(w, booktabs = TRUE, align = "lrrrr")
 We varied three factors: prevalence $\pi$ (50%, 20%, 5% and 1%), training-set
 size $n$ (1,000 and 20,000) and separation $s$ (0.5 and 1.5), which gives
 $4 \times 2 \times 2 = 16$ settings. Each setting has $B = 100$ replicates,
-so 1,600 training sets in all, enough for Monte Carlo errors small enough to
-detect differences of 0.005. Each replicate also gets its own fresh test set
+so 1,600 training sets in all. We report Monte Carlo standard errors with
+our comparisons rather than treating every small numerical difference as meaningful. Each replicate also gets its own fresh test set
 of 20,000 rows from the same model. The test set is used only to score the
 final predictions, never for tuning.
 
@@ -97,8 +97,8 @@ asked for (@tbl-sanity). In every setting the training prevalence, averaged
 over replicates, is within 0.002 of the target. The smallest training set had
 only 3 positives (1%, $n = 1{,}000$, low separation), which is exactly the
 kind of situation in which people reach for a remedy. The table also gives the
-Bayes benchmark, the ROC-AUC and PR-AUC of the true probabilities, which is
-the best any method can do. ROC-AUC hardly changes with prevalence, but PR-AUC
+Bayes benchmark, the ROC-AUC and PR-AUC from the true probabilities, which provide a
+reference for what the data-generating mechanism makes possible. ROC-AUC hardly changes with prevalence, but PR-AUC
 drops sharply as positives become rare, which is why we report both measures.
 
 ```{r}
@@ -163,15 +163,16 @@ frauds are not simply large transactions. The median fraud is \$9.25 against
 \$22.00 for a normal transaction, half of all frauds are under \$10, and 5.5%
 of frauds are for \$0, compared with 0.6% of normal transactions. One
 possible explanation is that a stolen card is first tried with a small
-charge before it is used for larger ones. Frauds are also spread over the whole range of amounts, so
+charge before it is used for larger ones, although these data cannot
+confirm that explanation. Fraud also spans the full range of amounts, so
 amount alone cannot separate the classes.
 
 Panel B shows transactions per hour (grey bars) and the fraud rate in each
 hour (orange). Activity follows a clear daily cycle, from about 1,100
 transactions an hour at night to almost 10,000 during the day. The fraud
 rate is highest at night, reaching 1.3% and 2.1% in two night-time hours,
-compared with 0.17% overall, because fraud continues while normal spending
-stops. So the level of imbalance is not even constant within the data: it
+compared with 0.17% overall. With fewer normal transactions at night, even a
+modest number of frauds produces a much higher observed rate. So the level of imbalance is not even constant within the data: it
 depends on when a transaction happens. Among the principal components, the
 ones most correlated with fraud are `V17`, `V14`, `V12` and `V10` (correlations
 between $-0.22$ and $-0.33$), so the information about fraud is spread across

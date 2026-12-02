@@ -1,19 +1,25 @@
-# summarise.R -- summaries and plot helper for the simulation (John Anyanso)
-# Every average is reported with its Monte Carlo standard error,
-# MCSE = sd / sqrt(B).
+# =============================================================
+# summarise.R  --  OWNER: Person 1   (Step 6)
+# Turn 20,800 raw result rows into averages WITH uncertainty.
+# Class simulation deck, S.7 Step 5 and Mistake 4:
+#   "every aggregate number needs a partner" -> mean and MCSE = sd / sqrt(B)
+# =============================================================
 
 METRICS <- c("sensitivity", "specificity", "precision", "f1",
              "bal.accuracy", "accuracy", "roc.auc", "pr.auc")
 
-# labels and order used in all tables and figures
+# Display names and order used in every table and figure
 APPROACH_LABELS <- c(baseline = "Baseline", oversample = "Over-sampling",
                      undersample = "Under-sampling", smote = "SMOTE",
                      weights = "Class weights", threshold = "Threshold",
                      bayes = "Bayes (truth)")
 
-# Mean, sd and MCSE of each metric by setting x classifier x approach.
-# Precision is undefined when nothing is flagged; those replicates are
-# dropped from the mean and counted in n.flag.none.
+# -------------------------------------------------------------
+# Summary 1: mean, sd and MCSE of every metric
+# for each setting x classifier x approach (100 replicates each).
+# Precision is undefined when a method flags nothing; those replicates
+# are left out of its mean, and n.flag.none counts them.
+# -------------------------------------------------------------
 summarise_metrics <- function(results) {
   long <- pivot_longer(results, all_of(METRICS),
                        names_to = "metric", values_to = "value")
@@ -24,13 +30,16 @@ summarise_metrics <- function(results) {
               B    = sum(!is.na(value)),
               n.flag.none = sum(is.na(value)),
               .groups = "drop")
-  summ$mcse <- summ$sd / sqrt(summ$B)
+  summ$mcse <- summ$sd / sqrt(summ$B)          # Monte Carlo standard error
   summ
 }
 
-# Change from the baseline, paired by replicate. All approaches ran on the
-# same data sets as the baseline, so the differences are much less noisy
-# than comparing two averages.
+# -------------------------------------------------------------
+# Summary 2: PAIRED change from the baseline.
+# Every approach ran on the same 100 data sets as the baseline, so we
+# subtract replicate by replicate. The shared randomness cancels, which
+# makes the comparison far more precise than comparing two averages.
+# -------------------------------------------------------------
 paired_change <- function(results, metric, pool.sep = FALSE) {
   base <- results[results$approach == "baseline",
                   c("setting", "rep.id", "classifier", metric)]
@@ -50,7 +59,10 @@ paired_change <- function(results, metric, pool.sep = FALSE) {
     mutate(metric = metric)
 }
 
-# Gap to the Bayes benchmark: Bayes value minus method value, per replicate.
+# -------------------------------------------------------------
+# Summary 3: gap to the Bayes benchmark (how far from the best possible)
+# gap = Bayes value - method value, replicate by replicate.
+# -------------------------------------------------------------
 bayes_gap <- function(results, metric) {
   bay <- results[results$approach == "bayes", c("setting", "rep.id", metric)]
   names(bay)[3] <- "bayes.value"
@@ -63,8 +75,10 @@ bayes_gap <- function(results, metric) {
     mutate(metric = metric)
 }
 
-# Change from baseline against prevalence, with +/- 2 MCSE bars.
-# One panel per classifier and sample size.
+# -------------------------------------------------------------
+# Plot helper: change from baseline vs prevalence, with +/- 2 MCSE bars.
+# One panel per classifier x sample size; colour AND shape = approach.
+# -------------------------------------------------------------
 plot_change <- function(chg, ylab, title, subtitle) {
   chg$approach <- factor(APPROACH_LABELS[chg$approach],
                          levels = APPROACH_LABELS[c("oversample", "undersample",

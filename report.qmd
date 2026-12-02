@@ -2,9 +2,9 @@
 title: "Class Imbalance: Can Prediction Be Improved?"
 subtitle: "STAT 447/847 Course Project, Team 2"
 author:
-  - "John Anyanso"
-  - "Nidhi Prajapati"
-  - "Ambali Wadud (STAT 847)"
+  - "John Anyanso (NSID: tiw769)"
+  - "Nidhi Prajapati (NSID: qnt692)"
+  - "Ambali Wadud (NSID: rwp879)"
 date: "November 29, 2026"
 abstract: |
   When one class is rare, a classifier can be very accurate and still useless.
@@ -28,7 +28,9 @@ abstract: |
 format:
   pdf:
     documentclass: article
+    classoption: titlepage
     fontsize: 11pt
+    mainfont: "Times New Roman"
     geometry: margin=1in
     linestretch: 1
     number-sections: true
@@ -41,6 +43,36 @@ format:
       text: |
         \usepackage{float}
         \usepackage{booktabs}
+        % Clean, restrained cover; the paper retains its 11pt body font.
+        \renewcommand{\maketitle}{%
+          \begin{titlepage}
+            \thispagestyle{empty}
+            \centering
+            \vspace*{0.92in}
+            {\fontsize{12}{15}\selectfont\scshape University of Saskatchewan\par}
+            \vspace{0.10in}
+            {\fontsize{10.5}{13}\selectfont Department of Mathematics and Statistics\par}
+            \vspace{0.80in}
+            {\fontsize{23}{28}\selectfont\bfseries Class Imbalance:\par}
+            \vspace{0.08in}
+            {\fontsize{23}{28}\selectfont\bfseries Can Prediction Be Improved?\par}
+            \vspace{0.38in}
+            {\fontsize{11.5}{15}\selectfont STAT 447/847 Course Project\par}
+            \vspace{0.07in}
+            {\fontsize{11}{14}\selectfont Team 2\par}
+            \vspace{0.92in}
+            {\fontsize{10}{13}\selectfont\scshape Prepared by\par}
+            \vspace{0.20in}
+            {\fontsize{11.5}{17}\selectfont
+              \begin{tabular}{@{}l@{\hspace{0.64in}}l@{}}
+                John Anyanso & NSID: tiw769 \\[0.17in]
+                Nidhi Prajapati & NSID: qnt692 \\[0.17in]
+                Ambali Wadud & NSID: rwp879
+              \end{tabular}\par}
+            \vfill
+            {\fontsize{11}{14}\selectfont November 29, 2026\par}
+          \end{titlepage}
+        }
 bibliography: references.bib
 execute:
   echo: false
@@ -82,6 +114,8 @@ pct <- function(x) paste0(100 * x, "%")
 
 {{< include report_sections/09_conclusion.qmd >}}
 
+{{< pagebreak >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
@@ -90,3 +124,4 @@ pct <- function(x) paste0(100 * x, "%")
 \appendix
 
 {{< include report_sections/10_appendix.qmd >}}
+

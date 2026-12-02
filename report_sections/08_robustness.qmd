@@ -1,10 +1,8 @@
-<!-- Owner: Ambali Wadud. Wadud writes this section; the text below is a
-     starting draft with the numbers we already have, for him to replace or
-     extend. His code is in robustness/ and his results in results/simulation/. -->
+{{< pagebreak >}}
 
 # Robustness check: an independent second implementation {#sec-robust}
 
-A simulation study can only be trusted as far as its code. To check that our
+A simulation result is only as convincing as the code that produced it. To check that our
 conclusions do not depend on our particular implementation, one of us wrote
 a second version of the whole study independently, with
 different packages and several different design choices
@@ -34,8 +32,8 @@ the lasso's ranking. The forest points mostly fall in the same quadrant (both
 studies find that resampling lowers the forest's PR-AUC), with smaller drops
 in the second study, which rebalances only part of the way. We reran the
 second implementation from its source code; its results at 20% and 50%
-prevalence reproduced to every digit. With only 3 replicates per setting it
-is a check on our conclusions, not a source of new findings.
+prevalence reproduced to every digit. With only three replicates per setting, we treat it as a check on the
+direction of our findings, not as independent high-precision evidence.
 
 ![Change from baseline in the main study (x-axis) against the second implementation (y-axis), one point per remedy, prevalence and classifier at n = 20,000. Points on the dashed line agree exactly.](figures/fig8b_agreement.png){#fig-agree width=75%}
 
